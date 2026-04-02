@@ -7,9 +7,14 @@ from selenium.webdriver.support import expected_conditions as EC
 # автоматично відкриває браузер перед тестом і закриває після
 @pytest.fixture()
 def driver():
-    # Запускає звичайний Google Chrome
-    driver = webdriver.Chrome()
-    driver.maximize_window()
+    # налаштування для GITHUB ACTIONS (Headless режим)
+    options = Options()
+    options.add_argument('--headless') # Запуск без графічного інтерфейсу
+    options.add_argument('--no-sandbox') # Обов'язково для серверів Linux
+    options.add_argument('--disable-dev-shm-usage') # Вирішує проблеми з пам'яттю
+    options.add_argument('--window-size=1920,1080') # Віртуальний розмір екрану
+    
+    driver = webdriver.Chrome(options=options)
     yield driver
     driver.quit()
 
@@ -57,7 +62,7 @@ def test_dashboard_header_after_login(driver):
     driver.find_element(By.NAME, "password").send_keys("admin123")
     driver.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
     
-    # перевіряє що сторінка завантажилась і ми бачить H6 заголовок Dashboard
+    # перевіряє що сторінка завантажилась і бачить H6 заголовок Dashboard
     header = wait.until(EC.presence_of_element_located((By.TAG_NAME, "h6")))
     assert header.text == "Dashboard"
 
