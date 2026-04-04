@@ -2,9 +2,9 @@ name: Selenium UI Tests CI
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [ "main" ]
   pull_request:
-    branches: [ "main", "master" ]
+    branches: [ "main" ]
 
 jobs:
   test:
@@ -17,7 +17,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v5
       with:
-        python-version: "3.12" # Встановлює Python
+        python-version: "3.12" 
 
     - name: Install dependencies
       run: |

@@ -8,7 +8,7 @@ from selenium.webdriver.chrome.options import Options
 # автоматично відкриває браузер перед тестом і закриває після
 @pytest.fixture()
 def driver():
-    # налаштування для GITHUB ACTIONS (Headless режим)
+    # налаштування для GITHUB ACTIONS
     options = Options()
     options.add_argument('--headless') # Запуск без графічного інтерфейсу
     options.add_argument('--no-sandbox') # Обов'язково для серверів Linux
@@ -82,7 +82,7 @@ def test_empty_fields_login(driver):
     error_messages = wait.until(EC.presence_of_all_elements_located((By.CSS_SELECTOR, ".oxd-input-field-error-message")))
     
     # Перевіряє що з'явилося рівно 2 повідомлення і їхній текст Required
-    assert len(error_messages) == 2, f"Очікували 2 помилки, а отримали {len(error_messages)}"
+    assert len(error_messages) == 2, f"Очікували 2 помилки а отримали {len(error_messages)}"
     assert error_messages[0].text == "Required"
     assert error_messages[1].text == "Required"
 
